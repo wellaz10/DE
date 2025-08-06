@@ -1,0 +1,7 @@
+apache-airflow==2.8.1
+psycopg2-binary
+pymongo
+python-dotenv
+redis
+pandas
+numpy

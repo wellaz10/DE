@@ -1,0 +1,1 @@
+[2025-08-06T14:41:52.479+0000] {task_context_logger.py:104} ERROR - Executor reports task instance <TaskInstance: financial_etl_pipeline.extract_postgres manual__2025-08-06T14:41:31+00:00 [queued]> finished (failed) although the task says it's queued. (Info: None) Was the task killed externally?

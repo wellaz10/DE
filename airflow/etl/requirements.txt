@@ -1,0 +1,6 @@
+psycopg2-binary
+pymongo
+python-dotenv
+redis
+pandas
+numpy

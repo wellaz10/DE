@@ -1,0 +1,23 @@
+Extracting data from MongoDB...
+Extracting data from PostgreSQL...
+Error in ETL pipeline: connection to server at "postgres_source" (172.18.0.6), port 5432 failed: fe_sendauth: no password supplied
+
+Traceback (most recent call last):
+  File "/opt/airflow/etl/etl_pipeline.py", line 352, in <module>
+    run_etl_pipeline()
+  File "/opt/airflow/etl/etl_pipeline.py", line 349, in run_etl_pipeline
+    raise e
+  File "/opt/airflow/etl/etl_pipeline.py", line 334, in run_etl_pipeline
+    postgres_data = extract_from_postgres()
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/etl/etl_pipeline.py", line 56, in extract_from_postgres
+    conn = get_postgres_conn()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/etl/etl_pipeline.py", line 24, in get_postgres_conn
+    return psycopg2.connect(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.OperationalError: connection to server at "postgres_source" (172.18.0.6), port 5432 failed: fe_sendauth: no password supplied
+

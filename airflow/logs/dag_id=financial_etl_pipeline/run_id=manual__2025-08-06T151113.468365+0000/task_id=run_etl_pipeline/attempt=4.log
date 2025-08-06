@@ -1,0 +1,48 @@
+[2025-08-06T16:07:13.739+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: financial_etl_pipeline.run_etl_pipeline manual__2025-08-06T15:11:13.468365+00:00 [queued]>
+[2025-08-06T16:07:13.745+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: financial_etl_pipeline.run_etl_pipeline manual__2025-08-06T15:11:13.468365+00:00 [queued]>
+[2025-08-06T16:07:13.746+0000] {taskinstance.py:2170} INFO - Starting attempt 4 of 2
+[2025-08-06T16:07:13.762+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): run_etl_pipeline> on 2025-08-06 15:11:13.468365+00:00
+[2025-08-06T16:07:13.768+0000] {standard_task_runner.py:60} INFO - Started process 638 to run task
+[2025-08-06T16:07:13.770+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'financial_etl_pipeline', 'run_etl_pipeline', 'manual__2025-08-06T15:11:13.468365+00:00', '--job-id', '146', '--raw', '--subdir', 'DAGS_FOLDER/financial_etl_dag.py', '--cfg-path', '/tmp/tmp5fk6sp_r']
+[2025-08-06T16:07:13.772+0000] {standard_task_runner.py:88} INFO - Job 146: Subtask run_etl_pipeline
+[2025-08-06T16:07:13.786+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.11/site-packages/airflow/settings.py:194 DeprecationWarning: The sql_alchemy_conn option in [core] has been moved to the sql_alchemy_conn option in [database] - the old setting has been used, but please update your config.
+[2025-08-06T16:07:13.812+0000] {task_command.py:423} INFO - Running <TaskInstance: financial_etl_pipeline.run_etl_pipeline manual__2025-08-06T15:11:13.468365+00:00 [running]> on host 2552bc08b909
+[2025-08-06T16:07:13.858+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_EMAIL='wellingtonrubvuwe@gmail.com' AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='financial_etl_pipeline' AIRFLOW_CTX_TASK_ID='run_etl_pipeline' AIRFLOW_CTX_EXECUTION_DATE='2025-08-06T15:11:13.468365+00:00' AIRFLOW_CTX_TRY_NUMBER='4' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-08-06T15:11:13.468365+00:00'
+[2025-08-06T16:07:13.859+0000] {logging_mixin.py:188} INFO - Extracting data from MongoDB...
+[2025-08-06T16:07:13.886+0000] {logging_mixin.py:188} INFO - Extracting data from PostgreSQL...
+[2025-08-06T16:07:13.889+0000] {logging_mixin.py:188} INFO - Error in ETL pipeline: connection to server at "postgres_source" (172.18.0.6), port 5432 failed: fe_sendauth: no password supplied
+[2025-08-06T16:07:13.891+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 199, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 216, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/etl/etl_pipeline.py", line 349, in run_etl_pipeline
+    raise e
+  File "/opt/airflow/etl/etl_pipeline.py", line 334, in run_etl_pipeline
+    postgres_data = extract_from_postgres()
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/etl/etl_pipeline.py", line 56, in extract_from_postgres
+    conn = get_postgres_conn()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/etl/etl_pipeline.py", line 24, in get_postgres_conn
+    return psycopg2.connect(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.OperationalError: connection to server at "postgres_source" (172.18.0.6), port 5432 failed: fe_sendauth: no password supplied
+
+[2025-08-06T16:07:13.898+0000] {taskinstance.py:1138} INFO - Marking task as FAILED. dag_id=financial_etl_pipeline, task_id=run_etl_pipeline, execution_date=20250806T151113, start_date=20250806T160713, end_date=20250806T160713
+[2025-08-06T16:07:13.906+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.11/site-packages/airflow/utils/email.py:154 RemovedInAirflow3Warning: Fetching SMTP credentials from configuration variables will be deprecated in a future release. Please set credentials using a connection instead.
+[2025-08-06T16:07:13.907+0000] {email.py:270} INFO - Email alerting: attempt 1
+[2025-08-06T16:07:16.036+0000] {email.py:281} INFO - Sent an alert email to ['wellingtonrubvuwe@gmail.com']
+[2025-08-06T16:07:17.831+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 146 for task run_etl_pipeline (connection to server at "postgres_source" (172.18.0.6), port 5432 failed: fe_sendauth: no password supplied
+; 638)
+[2025-08-06T16:07:17.851+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2025-08-06T16:07:17.867+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

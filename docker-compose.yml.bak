@@ -1,0 +1,152 @@
+version: '3.8'
+
+x-airflow-common: &airflow-common
+  build: ./airflow
+  environment:
+    AIRFLOW__SMTP__SMTP_HOST: ${AIRFLOW_SMTP_HOST}
+    AIRFLOW__SMTP__SMTP_USER: ${AIRFLOW_SMTP_USER}
+    AIRFLOW__SMTP__SMTP_PASSWORD: ${AIRFLOW_SMTP_PASSWORD}
+    AIRFLOW__SMTP__SMTP_PORT: ${AIRFLOW_SMTP_PORT}
+    AIRFLOW__SMTP__SMTP_MAIL_FROM: ${AIRFLOW_SMTP_MAIL_FROM}
+    AIRFLOW__SMTP__SMTP_SSL: "False"
+    AIRFLOW__SMTP__SMTP_STARTTLS: "True"
+  volumes:
+    - ./airflow/dags:/opt/airflow/dags
+    - ./airflow/logs:/opt/airflow/logs
+    - ./airflow/config:/opt/airflow/config
+    - ./.env:/opt/airflow/.env
+  networks:
+    - financial_network
+
+services:
+  # PostgreSQL - Source Database
+  postgres-source:
+    image: postgres:13
+    container_name: postgres_source
+    environment:
+      POSTGRES_DB: financial_source
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_source_data:/var/lib/postgresql/data
+      - ./scripts/postgres_source_init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - financial_network
+
+  # PostgreSQL - Data Warehouse
+  postgres-warehouse:
+    image: postgres:13
+    container_name: postgres_warehouse
+    environment:
+      POSTGRES_DB: financial_warehouse
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_warehouse_data:/var/lib/postgresql/data
+      - ./scripts/warehouse_init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - financial_network
+
+  # MongoDB - Document Database
+  mongodb:
+    image: mongo:5.0
+    container_name: mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin123
+      MONGO_INITDB_DATABASE: financial_docs
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+      - ./scripts/mongo_init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    networks:
+      - financial_network
+
+  # Airflow Webserver
+  airflow-webserver:
+    <<: *airflow-common
+    container_name: airflow_webserver
+    ports:
+      - "8080:8080"
+    command: webserver
+
+  # Airflow Scheduler
+  airflow-scheduler:
+    <<: *airflow-common
+    container_name: airflow_scheduler
+    command: scheduler
+
+  # Redis - Caching and temporary storage
+  redis:
+    image: redis:6.2-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - financial_network
+
+  # Apache Airflow - Webserver
+  airflow-webserver:
+    build: ./airflow
+    container_name: airflow_webserver
+    restart: always
+    depends_on:
+      - postgres-source
+      - postgres-warehouse
+      - mongodb
+      - redis
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+      - AIRFLOW__CORE__SQL_ALCHEMY_CONN=postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres-source:5432/airflow
+      - AIRFLOW__CORE__FERNET_KEY=${FERNET_KEY}
+      - AIRFLOW__WEBSERVER__SECRET_KEY=${AIRFLOW_SECRET_KEY}
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./airflow/plugins:/opt/airflow/plugins
+      - ./etl:/opt/airflow/etl
+      - ./data:/opt/airflow/data
+      - airflow_logs:/opt/airflow/logs
+    ports:
+      - "8080:8080"
+    networks:
+      - financial_network
+    command: webserver
+
+  # Apache Airflow - Scheduler
+  airflow-scheduler:
+    build: ./airflow
+    container_name: airflow_scheduler
+    restart: always
+    depends_on:
+      - airflow-webserver
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+      - AIRFLOW__CORE__SQL_ALCHEMY_CONN=postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres-source:5432/airflow
+      - AIRFLOW__CORE__FERNET_KEY=${FERNET_KEY}
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./airflow/plugins:/opt/airflow/plugins
+      - ./etl:/opt/airflow/etl
+      - ./data:/opt/airflow/data
+      - airflow_logs:/opt/airflow/logs
+    networks:
+      - financial_network
+    command: scheduler
+
+volumes:
+  postgres_source_data:
+  postgres_warehouse_data:
+  mongodb_data:
+  redis_data:
+  airflow_logs:
+
+networks:
+  financial_network:
+    driver: bridge

@@ -1,0 +1,63 @@
+[2025-08-06T17:20:21.406+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: financial_etl_pipeline.extract_postgres scheduled__2025-08-06T17:15:00+00:00 [queued]>
+[2025-08-06T17:20:21.418+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: financial_etl_pipeline.extract_postgres scheduled__2025-08-06T17:15:00+00:00 [queued]>
+[2025-08-06T17:20:21.419+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 2
+[2025-08-06T17:20:21.437+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): extract_postgres> on 2025-08-06 17:15:00+00:00
+[2025-08-06T17:20:21.446+0000] {standard_task_runner.py:60} INFO - Started process 508 to run task
+[2025-08-06T17:20:21.453+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'financial_etl_pipeline', 'extract_postgres', 'scheduled__2025-08-06T17:15:00+00:00', '--job-id', '208', '--raw', '--subdir', 'DAGS_FOLDER/financial_etl_pipeline.py', '--cfg-path', '/tmp/tmpt5_uda1e']
+[2025-08-06T17:20:21.458+0000] {standard_task_runner.py:88} INFO - Job 208: Subtask extract_postgres
+[2025-08-06T17:20:21.494+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.11/site-packages/airflow/settings.py:194 DeprecationWarning: The sql_alchemy_conn option in [core] has been moved to the sql_alchemy_conn option in [database] - the old setting has been used, but please update your config.
+[2025-08-06T17:20:21.565+0000] {task_command.py:423} INFO - Running <TaskInstance: financial_etl_pipeline.extract_postgres scheduled__2025-08-06T17:15:00+00:00 [running]> on host 2552bc08b909
+[2025-08-06T17:20:21.721+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='financial_etl_pipeline' AIRFLOW_CTX_TASK_ID='extract_postgres' AIRFLOW_CTX_EXECUTION_DATE='2025-08-06T17:15:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-08-06T17:15:00+00:00'
+[2025-08-06T17:20:21.766+0000] {logging_mixin.py:188} WARNING - /opt/airflow/dags/financial_etl_pipeline.py:40 UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+[2025-08-06T17:20:21.800+0000] {python.py:201} INFO - Done. Returned value was: [{'transaction_id': 'PG1', 'customer_id': 'CUST003', 'amount': 750.25, 'currency': 'USD', 'type': 'DEPOSIT', 'status': 'COMPLETED', 'date': Timestamp('2025-08-06 14:22:02.899315'), 'source': 'POSTGRES'}, {'transaction_id': 'PG2', 'customer_id': 'CUST004', 'amount': 1250.75, 'currency': 'GBP', 'type': 'WITHDRAWAL', 'status': 'COMPLETED', 'date': Timestamp('2025-08-06 14:22:02.899315'), 'source': 'POSTGRES'}]
+[2025-08-06T17:20:21.814+0000] {xcom.py:664} ERROR - Object of type Timestamp is not JSON serializable. If you are using pickle instead of JSON for XCom, then you need to enable pickle support for XCom in your airflow config or make sure to decorate your object with attr.
+[2025-08-06T17:20:21.816+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/json.py", line 91, in default
+    return serialize(o)
+           ^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/serialization/serde.py", line 180, in serialize
+    raise TypeError(f"cannot serialize object of type {cls}")
+TypeError: cannot serialize object of type <class 'pandas._libs.tslibs.timestamps.Timestamp'>
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 440, in _execute_task
+    task_instance.xcom_push(key=XCOM_RETURN_KEY, value=xcom_value, session=session)
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/session.py", line 76, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 2980, in xcom_push
+    XCom.set(
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/session.py", line 76, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/xcom.py", line 247, in set
+    value = cls.serialize_value(
+            ^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/xcom.py", line 662, in serialize_value
+    return json.dumps(value, cls=XComEncoder).encode("UTF-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/json.py", line 104, in encode
+    return super().encode(o)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/json/encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/json.py", line 93, in default
+    return super().default(o)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type Timestamp is not JSON serializable
+[2025-08-06T17:20:21.837+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=financial_etl_pipeline, task_id=extract_postgres, execution_date=20250806T171500, start_date=20250806T172021, end_date=20250806T172021
+[2025-08-06T17:20:21.854+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 208 for task extract_postgres (Object of type Timestamp is not JSON serializable; 508)
+[2025-08-06T17:20:21.869+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2025-08-06T17:20:21.896+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check
