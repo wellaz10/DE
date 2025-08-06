@@ -4749,3 +4749,87 @@
 [2025-08-06T20:19:31.270+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:19:31.270+0000] {dag.py:3036} INFO - Sync 1 DAGs
 [2025-08-06T20:19:31.280+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:19:31.280+0000] {dag.py:3823} INFO - Setting next_dagrun for test_email_config to None, run_after=None
 [2025-08-06T20:19:31.295+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/test_email_dag.py took 0.074 seconds
+[2025-08-06T20:20:02.117+0000] {processor.py:161} INFO - Started process (PID=2418) to work on /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:20:02.118+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/test_email_dag.py for tasks to queue
+[2025-08-06T20:20:02.119+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:20:02.119+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:20:02.139+0000] {processor.py:840} INFO - DAG(s) 'test_email_config' retrieved from /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:20:02.161+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:20:02.160+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-08-06T20:20:02.170+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:20:02.170+0000] {dag.py:3823} INFO - Setting next_dagrun for test_email_config to None, run_after=None
+[2025-08-06T20:20:02.185+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/test_email_dag.py took 0.070 seconds
+[2025-08-06T20:20:32.994+0000] {processor.py:161} INFO - Started process (PID=2446) to work on /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:20:32.995+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/test_email_dag.py for tasks to queue
+[2025-08-06T20:20:32.996+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:20:32.995+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:20:33.015+0000] {processor.py:840} INFO - DAG(s) 'test_email_config' retrieved from /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:20:33.036+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:20:33.036+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-08-06T20:20:33.045+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:20:33.045+0000] {dag.py:3823} INFO - Setting next_dagrun for test_email_config to None, run_after=None
+[2025-08-06T20:20:33.062+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/test_email_dag.py took 0.071 seconds
+[2025-08-06T20:21:03.894+0000] {processor.py:161} INFO - Started process (PID=2474) to work on /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:21:03.895+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/test_email_dag.py for tasks to queue
+[2025-08-06T20:21:03.896+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:21:03.896+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:21:03.915+0000] {processor.py:840} INFO - DAG(s) 'test_email_config' retrieved from /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:21:03.942+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:21:03.942+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-08-06T20:21:03.951+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:21:03.951+0000] {dag.py:3823} INFO - Setting next_dagrun for test_email_config to None, run_after=None
+[2025-08-06T20:21:03.967+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/test_email_dag.py took 0.076 seconds
+[2025-08-06T20:21:34.818+0000] {processor.py:161} INFO - Started process (PID=2502) to work on /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:21:34.819+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/test_email_dag.py for tasks to queue
+[2025-08-06T20:21:34.820+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:21:34.819+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:21:34.838+0000] {processor.py:840} INFO - DAG(s) 'test_email_config' retrieved from /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:21:34.859+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:21:34.858+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-08-06T20:21:34.868+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:21:34.868+0000] {dag.py:3823} INFO - Setting next_dagrun for test_email_config to None, run_after=None
+[2025-08-06T20:21:34.883+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/test_email_dag.py took 0.068 seconds
+[2025-08-06T20:22:05.666+0000] {processor.py:161} INFO - Started process (PID=2524) to work on /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:22:05.668+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/test_email_dag.py for tasks to queue
+[2025-08-06T20:22:05.669+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:22:05.668+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:22:05.686+0000] {processor.py:840} INFO - DAG(s) 'test_email_config' retrieved from /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:22:05.708+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:22:05.708+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-08-06T20:22:05.718+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:22:05.718+0000] {dag.py:3823} INFO - Setting next_dagrun for test_email_config to None, run_after=None
+[2025-08-06T20:22:05.733+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/test_email_dag.py took 0.070 seconds
+[2025-08-06T20:22:36.590+0000] {processor.py:161} INFO - Started process (PID=2546) to work on /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:22:36.592+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/test_email_dag.py for tasks to queue
+[2025-08-06T20:22:36.593+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:22:36.593+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:22:36.613+0000] {processor.py:840} INFO - DAG(s) 'test_email_config' retrieved from /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:22:36.637+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:22:36.637+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-08-06T20:22:36.647+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:22:36.647+0000] {dag.py:3823} INFO - Setting next_dagrun for test_email_config to None, run_after=None
+[2025-08-06T20:22:36.662+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/test_email_dag.py took 0.075 seconds
+[2025-08-06T20:23:07.496+0000] {processor.py:161} INFO - Started process (PID=2568) to work on /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:23:07.497+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/test_email_dag.py for tasks to queue
+[2025-08-06T20:23:07.498+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:23:07.497+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:23:07.515+0000] {processor.py:840} INFO - DAG(s) 'test_email_config' retrieved from /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:23:07.540+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:23:07.540+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-08-06T20:23:07.551+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:23:07.551+0000] {dag.py:3823} INFO - Setting next_dagrun for test_email_config to None, run_after=None
+[2025-08-06T20:23:07.569+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/test_email_dag.py took 0.076 seconds
+[2025-08-06T20:23:38.402+0000] {processor.py:161} INFO - Started process (PID=2590) to work on /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:23:38.403+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/test_email_dag.py for tasks to queue
+[2025-08-06T20:23:38.404+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:23:38.404+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:23:38.421+0000] {processor.py:840} INFO - DAG(s) 'test_email_config' retrieved from /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:23:38.442+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:23:38.442+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-08-06T20:23:38.451+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:23:38.451+0000] {dag.py:3823} INFO - Setting next_dagrun for test_email_config to None, run_after=None
+[2025-08-06T20:23:38.467+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/test_email_dag.py took 0.068 seconds
+[2025-08-06T20:24:09.301+0000] {processor.py:161} INFO - Started process (PID=2612) to work on /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:24:09.302+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/test_email_dag.py for tasks to queue
+[2025-08-06T20:24:09.303+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:24:09.303+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:24:09.322+0000] {processor.py:840} INFO - DAG(s) 'test_email_config' retrieved from /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:24:09.347+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:24:09.347+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-08-06T20:24:09.357+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:24:09.357+0000] {dag.py:3823} INFO - Setting next_dagrun for test_email_config to None, run_after=None
+[2025-08-06T20:24:09.372+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/test_email_dag.py took 0.074 seconds
+[2025-08-06T20:24:40.167+0000] {processor.py:161} INFO - Started process (PID=2634) to work on /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:24:40.168+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/test_email_dag.py for tasks to queue
+[2025-08-06T20:24:40.169+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:24:40.169+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:24:40.187+0000] {processor.py:840} INFO - DAG(s) 'test_email_config' retrieved from /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:24:40.207+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:24:40.207+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-08-06T20:24:40.215+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:24:40.215+0000] {dag.py:3823} INFO - Setting next_dagrun for test_email_config to None, run_after=None
+[2025-08-06T20:24:40.234+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/test_email_dag.py took 0.069 seconds
+[2025-08-06T20:25:11.211+0000] {processor.py:161} INFO - Started process (PID=2656) to work on /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:25:11.212+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/test_email_dag.py for tasks to queue
+[2025-08-06T20:25:11.212+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:25:11.212+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:25:11.230+0000] {processor.py:840} INFO - DAG(s) 'test_email_config' retrieved from /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:25:11.252+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:25:11.252+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-08-06T20:25:11.261+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:25:11.261+0000] {dag.py:3823} INFO - Setting next_dagrun for test_email_config to None, run_after=None
+[2025-08-06T20:25:11.277+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/test_email_dag.py took 0.069 seconds
+[2025-08-06T20:25:42.068+0000] {processor.py:161} INFO - Started process (PID=2684) to work on /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:25:42.069+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/test_email_dag.py for tasks to queue
+[2025-08-06T20:25:42.070+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:25:42.070+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:25:42.088+0000] {processor.py:840} INFO - DAG(s) 'test_email_config' retrieved from /opt/airflow/dags/test_email_dag.py
+[2025-08-06T20:25:42.110+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:25:42.110+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2025-08-06T20:25:42.120+0000] {logging_mixin.py:188} INFO - [2025-08-06T20:25:42.120+0000] {dag.py:3823} INFO - Setting next_dagrun for test_email_config to None, run_after=None
+[2025-08-06T20:25:42.141+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/test_email_dag.py took 0.076 seconds

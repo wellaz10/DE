@@ -1837,3 +1837,197 @@ psycopg2.OperationalError: connection to server at "postgres_source" (172.18.0.4
 
 2025-08-06 20:15:39,970 - etl_pipeline - ERROR - All retry attempts failed. Last error: connection to server at "postgres_source" (172.18.0.4), port 5432 failed: fe_sendauth: no password supplied
 
+2025-08-06 20:20:34,491 - etl_pipeline - INFO - Starting task extract_postgres for DAG financial_etl_pipeline at 2025-08-06 20:15:00+00:00
+2025-08-06 20:20:34,492 - etl_pipeline - INFO - Starting PostgreSQL extraction (attempt 1/3)
+2025-08-06 20:20:34,494 - etl_pipeline - ERROR - Attempt 1 failed: connection to server at "postgres_source" (172.18.0.4), port 5432 failed: fe_sendauth: no password supplied
+
+2025-08-06 20:20:34,496 - etl_pipeline - ERROR - Error type: OperationalError
+2025-08-06 20:20:34,497 - etl_pipeline - INFO - Starting task extract_mongodb for DAG financial_etl_pipeline at 2025-08-06 20:15:00+00:00
+2025-08-06 20:20:34,498 - etl_pipeline - DEBUG - Task context: {'conf': <airflow.configuration.AirflowConfigParser object at 0x7e397850fc50>, 'dag': <DAG: financial_etl_pipeline>, 'dag_run': <DagRun financial_etl_pipeline @ 2025-08-06 20:15:00+00:00: scheduled__2025-08-06T20:15:00+00:00, state:running, queued_at: 2025-08-06 20:20:02.603657+00:00. externally triggered: False>, 'data_interval_end': DateTime(2025, 8, 6, 20, 20, 0, tzinfo=Timezone('UTC')), 'data_interval_start': DateTime(2025, 8, 6, 20, 15, 0, tzinfo=Timezone('UTC')), 'ds': '2025-08-06', 'ds_nodash': '20250806', 'execution_date': <Proxy at 0x7e396f753200 with factory functools.partial(<function lazy_mapping_from_context.<locals>._deprecated_proxy_factory at 0x7e395d216ca0>, 'execution_date', DateTime(2025, 8, 6, 20, 15, 0, tzinfo=Timezone('UTC')))>, 'expanded_ti_count': None, 'inlets': [], 'logical_date': DateTime(2025, 8, 6, 20, 15, 0, tzinfo=Timezone('UTC')), 'macros': <module 'airflow.macros' from '/home/airflow/.local/lib/python3.11/site-packages/airflow/macros/__init__.py'>, 'next_ds': <Proxy at 0x7e3949b63fc0 with factory functools.partial(<function lazy_mapping_from_context.<locals>._deprecated_proxy_factory at 0x7e395d216ca0>, 'next_ds', '2025-08-06')>, 'next_ds_nodash': <Proxy at 0x7e3972ecc380 with factory functools.partial(<function lazy_mapping_from_context.<locals>._deprecated_proxy_factory at 0x7e395d216ca0>, 'next_ds_nodash', '20250806')>, 'next_execution_date': <Proxy at 0x7e395d2e2c00 with factory functools.partial(<function lazy_mapping_from_context.<locals>._deprecated_proxy_factory at 0x7e395d216ca0>, 'next_execution_date', DateTime(2025, 8, 6, 0, 0, 0, tzinfo=Timezone('UTC')))>, 'outlets': [Dataset(uri='file:///opt/airflow/data/financial_etl/mongodb_data.json', extra=None)], 'params': {}, 'prev_data_interval_start_success': DateTime(2025, 8, 6, 20, 0, 0, tzinfo=Timezone('UTC')), 'prev_data_interval_end_success': DateTime(2025, 8, 6, 20, 5, 0, tzinfo=Timezone('UTC')), 'prev_ds': <Proxy at 0x7e395d2e2cc0 with factory functools.partial(<function lazy_mapping_from_context.<locals>._deprecated_proxy_factory at 0x7e395d216ca0>, 'prev_ds', '2025-08-06')>, 'prev_ds_nodash': <Proxy at 0x7e395d2e2d00 with factory functools.partial(<function lazy_mapping_from_context.<locals>._deprecated_proxy_factory at 0x7e395d216ca0>, 'prev_ds_nodash', '20250806')>, 'prev_execution_date': <Proxy at 0x7e395d2e2d40 with factory functools.partial(<function lazy_mapping_from_context.<locals>._deprecated_proxy_factory at 0x7e395d216ca0>, 'prev_execution_date', DateTime(2025, 8, 6, 0, 0, 0, tzinfo=Timezone('UTC')))>, 'prev_execution_date_success': <Proxy at 0x7e395d2e2d80 with factory functools.partial(<function lazy_mapping_from_context.<locals>._deprecated_proxy_factory at 0x7e395d216ca0>, 'prev_execution_date_success', None)>, 'prev_start_date_success': DateTime(2025, 8, 6, 20, 5, 0, 633017, tzinfo=Timezone('UTC')), 'prev_end_date_success': DateTime(2025, 8, 6, 20, 5, 10, 735308, tzinfo=Timezone('UTC')), 'run_id': 'scheduled__2025-08-06T20:15:00+00:00', 'task': <Task(PythonOperator): extract_mongodb>, 'task_instance': <TaskInstance: financial_etl_pipeline.extract_mongodb scheduled__2025-08-06T20:15:00+00:00 [running]>, 'task_instance_key_str': 'financial_etl_pipeline__extract_mongodb__20250806', 'test_mode': False, 'ti': <TaskInstance: financial_etl_pipeline.extract_mongodb scheduled__2025-08-06T20:15:00+00:00 [running]>, 'tomorrow_ds': <Proxy at 0x7e395d2e2dc0 with factory functools.partial(<function lazy_mapping_from_context.<locals>._deprecated_proxy_factory at 0x7e395d216ca0>, 'tomorrow_ds', '2025-08-07')>, 'tomorrow_ds_nodash': <Proxy at 0x7e395d2e2e00 with factory functools.partial(<function lazy_mapping_from_context.<locals>._deprecated_proxy_factory at 0x7e395d216ca0>, 'tomorrow_ds_nodash', '20250807')>, 'triggering_dataset_events': <Proxy at 0x7e395d28d600 with factory <function _get_template_context.<locals>.get_triggering_events at 0x7e395d284c20>>, 'ts': '2025-08-06T20:15:00+00:00', 'ts_nodash': '20250806T201500', 'ts_nodash_with_tz': '20250806T201500+0000', 'var': {'json': None, 'value': None}, 'conn': None, 'yesterday_ds': <Proxy at 0x7e395d2e2e40 with factory functools.partial(<function lazy_mapping_from_context.<locals>._deprecated_proxy_factory at 0x7e395d216ca0>, 'yesterday_ds', '2025-08-05')>, 'yesterday_ds_nodash': <Proxy at 0x7e395d2e2e80 with factory functools.partial(<function lazy_mapping_from_context.<locals>._deprecated_proxy_factory at 0x7e395d216ca0>, 'yesterday_ds_nodash', '20250805')>, 'templates_dict': None}
+2025-08-06 20:20:34,499 - etl_pipeline - INFO - Starting MongoDB extraction (attempt 1/3)
+2025-08-06 20:20:34,499 - etl_pipeline - ERROR - Attempt 1 failed: module 'etl_pipeline' has no attribute 'extract_from_mongodb'
+2025-08-06 20:20:34,499 - etl_pipeline - ERROR - Error type: AttributeError
+2025-08-06 20:20:34,500 - etl_pipeline - DEBUG - Error details:
+Traceback (most recent call last):
+  File "/opt/airflow/dags/financial_etl_pipeline.py", line 95, in extract_mongodb_task
+    data = etl.extract_from_mongodb()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'etl_pipeline' has no attribute 'extract_from_mongodb'
+2025-08-06 20:20:34,497 - etl_pipeline - DEBUG - Error details:
+Traceback (most recent call last):
+  File "/opt/airflow/dags/financial_etl_pipeline.py", line 143, in extract_postgres_task
+    data = etl.extract_from_postgres()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/etl/etl_pipeline.py", line 56, in extract_from_postgres
+    conn = get_postgres_conn()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/etl/etl_pipeline.py", line 24, in get_postgres_conn
+    return psycopg2.connect(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.OperationalError: connection to server at "postgres_source" (172.18.0.4), port 5432 failed: fe_sendauth: no password supplied
+
+2025-08-06 20:20:34,503 - etl_pipeline - INFO - Retrying in 5 seconds...
+2025-08-06 20:20:34,503 - etl_pipeline - INFO - Retrying in 5 seconds...
+2025-08-06 20:20:39,504 - etl_pipeline - INFO - Starting MongoDB extraction (attempt 2/3)
+2025-08-06 20:20:39,504 - etl_pipeline - INFO - Starting PostgreSQL extraction (attempt 2/3)
+2025-08-06 20:20:39,505 - etl_pipeline - ERROR - Attempt 2 failed: module 'etl_pipeline' has no attribute 'extract_from_mongodb'
+2025-08-06 20:20:39,506 - etl_pipeline - ERROR - Error type: AttributeError
+2025-08-06 20:20:39,507 - etl_pipeline - DEBUG - Error details:
+Traceback (most recent call last):
+  File "/opt/airflow/dags/financial_etl_pipeline.py", line 95, in extract_mongodb_task
+    data = etl.extract_from_mongodb()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'etl_pipeline' has no attribute 'extract_from_mongodb'
+2025-08-06 20:20:39,510 - etl_pipeline - ERROR - Attempt 2 failed: connection to server at "postgres_source" (172.18.0.4), port 5432 failed: fe_sendauth: no password supplied
+
+2025-08-06 20:20:39,510 - etl_pipeline - INFO - Retrying in 5 seconds...
+2025-08-06 20:20:39,511 - etl_pipeline - ERROR - Error type: OperationalError
+2025-08-06 20:20:39,512 - etl_pipeline - DEBUG - Error details:
+Traceback (most recent call last):
+  File "/opt/airflow/dags/financial_etl_pipeline.py", line 143, in extract_postgres_task
+    data = etl.extract_from_postgres()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/etl/etl_pipeline.py", line 56, in extract_from_postgres
+    conn = get_postgres_conn()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/etl/etl_pipeline.py", line 24, in get_postgres_conn
+    return psycopg2.connect(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.OperationalError: connection to server at "postgres_source" (172.18.0.4), port 5432 failed: fe_sendauth: no password supplied
+
+2025-08-06 20:20:39,515 - etl_pipeline - INFO - Retrying in 10 seconds...
+2025-08-06 20:20:44,509 - etl_pipeline - INFO - Starting MongoDB extraction (attempt 3/3)
+2025-08-06 20:20:44,511 - etl_pipeline - ERROR - Attempt 3 failed: module 'etl_pipeline' has no attribute 'extract_from_mongodb'
+2025-08-06 20:20:44,512 - etl_pipeline - ERROR - Error type: AttributeError
+2025-08-06 20:20:44,513 - etl_pipeline - DEBUG - Error details:
+Traceback (most recent call last):
+  File "/opt/airflow/dags/financial_etl_pipeline.py", line 95, in extract_mongodb_task
+    data = etl.extract_from_mongodb()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'etl_pipeline' has no attribute 'extract_from_mongodb'
+2025-08-06 20:20:44,516 - etl_pipeline - ERROR - All retry attempts failed
+2025-08-06 20:20:49,514 - etl_pipeline - INFO - Starting PostgreSQL extraction (attempt 3/3)
+2025-08-06 20:20:49,520 - etl_pipeline - ERROR - Attempt 3 failed: connection to server at "postgres_source" (172.18.0.4), port 5432 failed: fe_sendauth: no password supplied
+
+2025-08-06 20:20:49,521 - etl_pipeline - ERROR - Error type: OperationalError
+2025-08-06 20:20:49,523 - etl_pipeline - DEBUG - Error details:
+Traceback (most recent call last):
+  File "/opt/airflow/dags/financial_etl_pipeline.py", line 143, in extract_postgres_task
+    data = etl.extract_from_postgres()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/etl/etl_pipeline.py", line 56, in extract_from_postgres
+    conn = get_postgres_conn()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/etl/etl_pipeline.py", line 24, in get_postgres_conn
+    return psycopg2.connect(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.OperationalError: connection to server at "postgres_source" (172.18.0.4), port 5432 failed: fe_sendauth: no password supplied
+
+2025-08-06 20:20:49,527 - etl_pipeline - ERROR - All retry attempts failed. Last error: connection to server at "postgres_source" (172.18.0.4), port 5432 failed: fe_sendauth: no password supplied
+
+2025-08-06 20:25:42,910 - etl_pipeline - INFO - Starting task extract_postgres for DAG financial_etl_pipeline at 2025-08-06 20:20:00+00:00
+2025-08-06 20:25:42,911 - etl_pipeline - INFO - Starting task extract_mongodb for DAG financial_etl_pipeline at 2025-08-06 20:20:00+00:00
+2025-08-06 20:25:42,911 - etl_pipeline - INFO - Starting PostgreSQL extraction (attempt 1/3)
+2025-08-06 20:25:42,912 - etl_pipeline - DEBUG - Task context: {'conf': <airflow.configuration.AirflowConfigParser object at 0x7e397850fc50>, 'dag': <DAG: financial_etl_pipeline>, 'dag_run': <DagRun financial_etl_pipeline @ 2025-08-06 20:20:00+00:00: scheduled__2025-08-06T20:20:00+00:00, state:running, queued_at: 2025-08-06 20:25:12.023841+00:00. externally triggered: False>, 'data_interval_end': DateTime(2025, 8, 6, 20, 25, 0, tzinfo=Timezone('UTC')), 'data_interval_start': DateTime(2025, 8, 6, 20, 20, 0, tzinfo=Timezone('UTC')), 'ds': '2025-08-06', 'ds_nodash': '20250806', 'execution_date': <Proxy at 0x7e39615e3a80 with factory functools.partial(<function lazy_mapping_from_context.<locals>._deprecated_proxy_factory at 0x7e395d216de0>, 'execution_date', DateTime(2025, 8, 6, 20, 20, 0, tzinfo=Timezone('UTC')))>, 'expanded_ti_count': None, 'inlets': [], 'logical_date': DateTime(2025, 8, 6, 20, 20, 0, tzinfo=Timezone('UTC')), 'macros': <module 'airflow.macros' from '/home/airflow/.local/lib/python3.11/site-packages/airflow/macros/__init__.py'>, 'next_ds': <Proxy at 0x7e395d25a3c0 with factory functools.partial(<function lazy_mapping_from_context.<locals>._deprecated_proxy_factory at 0x7e395d216de0>, 'next_ds', '2025-08-06')>, 'next_ds_nodash': <Proxy at 0x7e396f7538c0 with factory functools.partial(<function lazy_mapping_from_context.<locals>._deprecated_proxy_factory at 0x7e395d216de0>, 'next_ds_nodash', '20250806')>, 'next_execution_date': <Proxy at 0x7e396f7b9cc0 with factory functools.partial(<function lazy_mapping_from_context.<locals>._deprecated_proxy_factory at 0x7e395d216de0>, 'next_execution_date', DateTime(2025, 8, 6, 0, 0, 0, tzinfo=Timezone('UTC')))>, 'outlets': [Dataset(uri='file:///opt/airflow/data/financial_etl/mongodb_data.json', extra=None)], 'params': {}, 'prev_data_interval_start_success': DateTime(2025, 8, 6, 20, 0, 0, tzinfo=Timezone('UTC')), 'prev_data_interval_end_success': DateTime(2025, 8, 6, 20, 5, 0, tzinfo=Timezone('UTC')), 'prev_ds': <Proxy at 0x7e395d2e1800 with factory functools.partial(<function lazy_mapping_from_context.<locals>._deprecated_proxy_factory at 0x7e395d216de0>, 'prev_ds', '2025-08-06')>, 'prev_ds_nodash': <Proxy at 0x7e395d2e1a80 with factory functools.partial(<function lazy_mapping_from_context.<locals>._deprecated_proxy_factory at 0x7e395d216de0>, 'prev_ds_nodash', '20250806')>, 'prev_execution_date': <Proxy at 0x7e395d2e2600 with factory functools.partial(<function lazy_mapping_from_context.<locals>._deprecated_proxy_factory at 0x7e395d216de0>, 'prev_execution_date', DateTime(2025, 8, 6, 0, 0, 0, tzinfo=Timezone('UTC')))>, 'prev_execution_date_success': <Proxy at 0x7e395d2e21c0 with factory functools.partial(<function lazy_mapping_from_context.<locals>._deprecated_proxy_factory at 0x7e395d216de0>, 'prev_execution_date_success', None)>, 'prev_start_date_success': DateTime(2025, 8, 6, 20, 5, 0, 633017, tzinfo=Timezone('UTC')), 'prev_end_date_success': DateTime(2025, 8, 6, 20, 5, 10, 735308, tzinfo=Timezone('UTC')), 'run_id': 'scheduled__2025-08-06T20:20:00+00:00', 'task': <Task(PythonOperator): extract_mongodb>, 'task_instance': <TaskInstance: financial_etl_pipeline.extract_mongodb scheduled__2025-08-06T20:20:00+00:00 [running]>, 'task_instance_key_str': 'financial_etl_pipeline__extract_mongodb__20250806', 'test_mode': False, 'ti': <TaskInstance: financial_etl_pipeline.extract_mongodb scheduled__2025-08-06T20:20:00+00:00 [running]>, 'tomorrow_ds': <Proxy at 0x7e395d2e23c0 with factory functools.partial(<function lazy_mapping_from_context.<locals>._deprecated_proxy_factory at 0x7e395d216de0>, 'tomorrow_ds', '2025-08-07')>, 'tomorrow_ds_nodash': <Proxy at 0x7e395d2e29c0 with factory functools.partial(<function lazy_mapping_from_context.<locals>._deprecated_proxy_factory at 0x7e395d216de0>, 'tomorrow_ds_nodash', '20250807')>, 'triggering_dataset_events': <Proxy at 0x7e395d291840 with factory <function _get_template_context.<locals>.get_triggering_events at 0x7e395d284d60>>, 'ts': '2025-08-06T20:20:00+00:00', 'ts_nodash': '20250806T202000', 'ts_nodash_with_tz': '20250806T202000+0000', 'var': {'json': None, 'value': None}, 'conn': None, 'yesterday_ds': <Proxy at 0x7e395d2e2980 with factory functools.partial(<function lazy_mapping_from_context.<locals>._deprecated_proxy_factory at 0x7e395d216de0>, 'yesterday_ds', '2025-08-05')>, 'yesterday_ds_nodash': <Proxy at 0x7e395d2e2a40 with factory functools.partial(<function lazy_mapping_from_context.<locals>._deprecated_proxy_factory at 0x7e395d216de0>, 'yesterday_ds_nodash', '20250805')>, 'templates_dict': None}
+2025-08-06 20:25:42,913 - etl_pipeline - INFO - Starting MongoDB extraction (attempt 1/3)
+2025-08-06 20:25:42,914 - etl_pipeline - ERROR - Attempt 1 failed: module 'etl_pipeline' has no attribute 'extract_from_mongodb'
+2025-08-06 20:25:42,914 - etl_pipeline - ERROR - Error type: AttributeError
+2025-08-06 20:25:42,915 - etl_pipeline - ERROR - Attempt 1 failed: connection to server at "postgres_source" (172.18.0.4), port 5432 failed: fe_sendauth: no password supplied
+
+2025-08-06 20:25:42,916 - etl_pipeline - ERROR - Error type: OperationalError
+2025-08-06 20:25:42,915 - etl_pipeline - DEBUG - Error details:
+Traceback (most recent call last):
+  File "/opt/airflow/dags/financial_etl_pipeline.py", line 95, in extract_mongodb_task
+    data = etl.extract_from_mongodb()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'etl_pipeline' has no attribute 'extract_from_mongodb'
+2025-08-06 20:25:42,920 - etl_pipeline - INFO - Retrying in 5 seconds...
+2025-08-06 20:25:42,917 - etl_pipeline - DEBUG - Error details:
+Traceback (most recent call last):
+  File "/opt/airflow/dags/financial_etl_pipeline.py", line 143, in extract_postgres_task
+    data = etl.extract_from_postgres()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/etl/etl_pipeline.py", line 56, in extract_from_postgres
+    conn = get_postgres_conn()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/etl/etl_pipeline.py", line 24, in get_postgres_conn
+    return psycopg2.connect(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.OperationalError: connection to server at "postgres_source" (172.18.0.4), port 5432 failed: fe_sendauth: no password supplied
+
+2025-08-06 20:25:42,924 - etl_pipeline - INFO - Retrying in 5 seconds...
+2025-08-06 20:25:47,918 - etl_pipeline - INFO - Starting MongoDB extraction (attempt 2/3)
+2025-08-06 20:25:47,921 - etl_pipeline - ERROR - Attempt 2 failed: module 'etl_pipeline' has no attribute 'extract_from_mongodb'
+2025-08-06 20:25:47,922 - etl_pipeline - INFO - Starting PostgreSQL extraction (attempt 2/3)
+2025-08-06 20:25:47,922 - etl_pipeline - ERROR - Error type: AttributeError
+2025-08-06 20:25:47,924 - etl_pipeline - DEBUG - Error details:
+Traceback (most recent call last):
+  File "/opt/airflow/dags/financial_etl_pipeline.py", line 95, in extract_mongodb_task
+    data = etl.extract_from_mongodb()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'etl_pipeline' has no attribute 'extract_from_mongodb'
+2025-08-06 20:25:47,928 - etl_pipeline - ERROR - Attempt 2 failed: connection to server at "postgres_source" (172.18.0.4), port 5432 failed: fe_sendauth: no password supplied
+
+2025-08-06 20:25:47,928 - etl_pipeline - INFO - Retrying in 5 seconds...
+2025-08-06 20:25:47,929 - etl_pipeline - ERROR - Error type: OperationalError
+2025-08-06 20:25:47,930 - etl_pipeline - DEBUG - Error details:
+Traceback (most recent call last):
+  File "/opt/airflow/dags/financial_etl_pipeline.py", line 143, in extract_postgres_task
+    data = etl.extract_from_postgres()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/etl/etl_pipeline.py", line 56, in extract_from_postgres
+    conn = get_postgres_conn()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/etl/etl_pipeline.py", line 24, in get_postgres_conn
+    return psycopg2.connect(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.OperationalError: connection to server at "postgres_source" (172.18.0.4), port 5432 failed: fe_sendauth: no password supplied
+
+2025-08-06 20:25:47,934 - etl_pipeline - INFO - Retrying in 10 seconds...
+2025-08-06 20:25:52,929 - etl_pipeline - INFO - Starting MongoDB extraction (attempt 3/3)
+2025-08-06 20:25:52,933 - etl_pipeline - ERROR - Attempt 3 failed: module 'etl_pipeline' has no attribute 'extract_from_mongodb'
+2025-08-06 20:25:52,935 - etl_pipeline - ERROR - Error type: AttributeError
+2025-08-06 20:25:52,938 - etl_pipeline - DEBUG - Error details:
+Traceback (most recent call last):
+  File "/opt/airflow/dags/financial_etl_pipeline.py", line 95, in extract_mongodb_task
+    data = etl.extract_from_mongodb()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'etl_pipeline' has no attribute 'extract_from_mongodb'
+2025-08-06 20:25:52,943 - etl_pipeline - ERROR - All retry attempts failed
+2025-08-06 20:25:57,934 - etl_pipeline - INFO - Starting PostgreSQL extraction (attempt 3/3)
+2025-08-06 20:25:57,939 - etl_pipeline - ERROR - Attempt 3 failed: connection to server at "postgres_source" (172.18.0.4), port 5432 failed: fe_sendauth: no password supplied
+
+2025-08-06 20:25:57,940 - etl_pipeline - ERROR - Error type: OperationalError
+2025-08-06 20:25:57,941 - etl_pipeline - DEBUG - Error details:
+Traceback (most recent call last):
+  File "/opt/airflow/dags/financial_etl_pipeline.py", line 143, in extract_postgres_task
+    data = etl.extract_from_postgres()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/etl/etl_pipeline.py", line 56, in extract_from_postgres
+    conn = get_postgres_conn()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/etl/etl_pipeline.py", line 24, in get_postgres_conn
+    return psycopg2.connect(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.OperationalError: connection to server at "postgres_source" (172.18.0.4), port 5432 failed: fe_sendauth: no password supplied
+
+2025-08-06 20:25:57,944 - etl_pipeline - ERROR - All retry attempts failed. Last error: connection to server at "postgres_source" (172.18.0.4), port 5432 failed: fe_sendauth: no password supplied
+
